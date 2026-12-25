@@ -1,0 +1,51 @@
+{
+  "best_model": "RandomForest",
+  "dataset": "water_potability.csv",
+  "feature_columns": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "target_column": "Potability",
+  "label_mapping": {
+    "0": "Không đạt chuẩn / Không nên uống trực tiếp",
+    "1": "Đạt chuẩn tham khảo / Có thể uống được"
+  },
+  "total_samples": 3276,
+  "train_samples": 2620,
+  "test_samples": 656,
+  "missing_values": {
+    "ph": 491,
+    "Sulfate": 781,
+    "Trihalomethanes": 162
+  },
+  "models": {
+    "LogisticRegression": {
+      "accuracy": 0.6098,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_macro": 0.3788
+    },
+    "RandomForest": {
+      "accuracy": 0.6677,
+      "precision": 0.6484,
+      "recall": 0.3242,
+      "f1": 0.4323,
+      "f1_macro": 0.5987
+    },
+    "GradientBoosting": {
+      "accuracy": 0.6524,
+      "precision": 0.6429,
+      "recall": 0.2461,
+      "f1": 0.3559,
+      "f1_macro": 0.559
+    }
+  }
+}

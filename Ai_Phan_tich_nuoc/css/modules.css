@@ -1,0 +1,561 @@
+/* MODULES.CSS - Giao diện đồng bộ cho Thanh điều hướng, Batch & Alerts (Xanh dương / Trắng / Nền sáng) */
+
+/* Thanh điều hướng chính */
+.top-nav {
+    display: flex;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+}
+
+.nav-tab {
+    flex: 1;
+    min-width: 180px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #475569;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.nav-tab:hover {
+    background: #f1f5f9;
+    color: #0369a1;
+}
+
+.nav-tab.active {
+    background: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+}
+
+.nav-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.nav-tab.active .nav-badge {
+    background: #ffffff;
+    color: #0369a1;
+}
+
+.nav-badge.hidden {
+    display: none;
+}
+
+/* Chuyển đổi tab */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* Lưới thẻ thống kê KPI */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.kpi-card.kpi-green {
+    border-left-color: #10b981;
+}
+
+.kpi-card.kpi-red {
+    border-left-color: #ef4444;
+}
+
+.kpi-card.kpi-amber {
+    border-left-color: #f59e0b;
+}
+
+.kpi-card.kpi-slate {
+    border-left-color: #64748b;
+}
+
+.kpi-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.kpi-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.kpi-sub {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Khu vực tải file CSV */
+.batch-upload-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+    .batch-upload-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dropzone {
+    border: 2px dashed #93c5fd;
+    background: #f8fbff;
+    border-radius: 10px;
+    padding: 24px 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+    border-color: #0284c7;
+    background: #eff6ff;
+}
+
+.dropzone-icon {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.dropzone-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0369a1;
+    margin-bottom: 4px;
+}
+
+.dropzone-hint {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.file-selected-info {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #e0f2fe;
+    color: #0c4a6e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.batch-guide-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.batch-guide-box h3 {
+    font-size: 14px;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.batch-guide-box p,
+.batch-guide-box li {
+    font-size: 12.5px;
+    color: #475569;
+}
+
+.batch-guide-box ul {
+    padding-left: 18px;
+    margin-top: 4px;
+}
+
+.batch-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.batch-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #334155;
+    cursor: pointer;
+}
+
+.batch-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn-outline-blue {
+    background: #ffffff;
+    color: #0369a1;
+    border: 1px solid #7dd3fc;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-outline-blue:hover {
+    background: #e0f2fe;
+    border-color: #0284c7;
+}
+
+.btn-success {
+    background: #059669;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-success:hover {
+    background: #047857;
+}
+
+.btn-success:disabled,
+.btn-outline-blue:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Biểu đồ thống kê SVG */
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 800px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.chart-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #334155;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* Thanh tìm kiếm & lọc */
+.filter-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.filter-toolbar input[type="text"],
+.filter-toolbar select {
+    padding: 7px 10px;
+    font-size: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f172a;
+    outline: none;
+}
+
+.filter-toolbar input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-toolbar input[type="text"]:focus,
+.filter-toolbar select:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+}
+
+/* Hộp lỗi dòng CSV */
+.error-list-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+}
+
+.error-list-box strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.error-list-box ul {
+    padding-left: 18px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.batch-status-msg {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    display: none;
+}
+
+.batch-status-msg.show {
+    display: block;
+}
+
+.batch-status-msg.info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+}
+
+.batch-status-msg.success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.batch-status-msg.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+/* Bảng Batch gọn gàng */
+.batch-table {
+    font-size: 12.5px;
+}
+
+.batch-table th,
+.batch-table td {
+    padding: 7px 8px;
+    white-space: nowrap;
+}
+
+/* Trung tâm cảnh báo (Alerts) */
+.alerts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alert-card {
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background 0.15s ease;
+}
+
+.alert-card.alert-unread {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.alert-card.alert-level-info {
+    border-left-color: #0284c7;
+}
+
+.alert-card.alert-level-warning {
+    border-left-color: #f59e0b;
+}
+
+.alert-card.alert-level-warning.alert-unread {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.alert-card.alert-level-critical {
+    border-left-color: #ef4444;
+}
+
+.alert-card.alert-level-critical.alert-unread {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.alert-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.alert-header-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.alert-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.alert-card.alert-read .alert-title {
+    font-weight: 600;
+    color: #475569;
+}
+
+.alert-message {
+    font-size: 13px;
+    color: #334155;
+    word-break: break-word;
+}
+
+.alert-meta {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.alert-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.badge-info {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.badge-unread {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge-read {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.badge-source-batch {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.badge-source-single {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+@media (max-width: 640px) {
+    .alert-card {
+        flex-direction: column;
+    }
+
+    .nav-tab {
+        min-width: 100%;
+    }
+}

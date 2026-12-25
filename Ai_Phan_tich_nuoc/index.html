@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân Tích Chất Lượng Nước - Đơn Giản & Chính Xác</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 16px 20px;
+            min-height: 100vh;
+        }
+
+        /* Phân bố đều toàn màn hình */
+        .container {
+            max-width: 1500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Header gọn gàng */
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-title-box {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            color: #0369a1;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .header-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid #bae6fd;
+        }
+
+        /* Bố cục 2 cột chia đều màn hình */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card kiểu phẳng, sạch sẽ */
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* Nút mẫu nạp nhanh */
+        .presets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .presets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-preset {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .btn-preset:hover {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        /* Lưới 2 cột cho các thông số nhập */
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .input-group label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .input-group .hint {
+            font-size: 11.5px;
+            color: #64748b;
+        }
+
+        .input-group input {
+            padding: 8px 10px;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+            background: #ffffff;
+            color: #0f172a;
+            transition: border-color 0.15s;
+        }
+
+        .input-group input:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+        }
+
+        .input-group input.input-invalid {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .input-group input.input-invalid:focus {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+        }
+
+        .field-error {
+            font-size: 11.5px;
+            color: #dc2626;
+            font-weight: 500;
+            min-height: 0;
+        }
+
+        .validation-alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        .validation-alert.show {
+            display: block;
+        }
+
+        .validation-alert ul {
+            margin-top: 4px;
+            padding-left: 18px;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .preset-note {
+            font-size: 11.5px;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+
+        .pending-notice {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .pending-notice.show {
+            display: block;
+        }
+
+        .verdict-idle {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            color: #475569;
+        }
+
+        .placeholder-row {
+            text-align: center;
+            color: #64748b;
+            font-style: italic;
+            padding: 16px 10px;
+        }
+
+        /* Khu vực lịch sử phân tích */
+        .history-card {
+            margin-top: 20px;
+        }
+
+        .history-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-sm:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-danger-outline {
+            background: #fff;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 4px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-danger-outline:hover {
+            background: #fee2e2;
+            border-color: #fca5a5;
+        }
+
+        .history-status-note {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .history-status-note.error {
+            color: #b45309;
+        }
+
+        .badge-warn {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .history-count {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: normal;
+            margin-left: 6px;
+        }
+
+        /* Nút hành động */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            padding: 11px 16px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: #0369a1;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 11px 14px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Khung kết luận (Cột Phải) */
+        .verdict-box {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .verdict-safe {
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            color: #065f46;
+        }
+
+        .verdict-danger {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .verdict-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .verdict-desc {
+            font-size: 13.5px;
+        }
+
+        .score-display {
+            font-size: 14px;
+            margin-top: 6px;
+            font-weight: 700;
+        }
+
+        /* Bảng danh sách thông số */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            padding: 8px 10px;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-pass {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-fail {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Lời khuyên */
+        .advice-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .advice-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .advice-list {
+            padding-left: 18px;
+            color: #334155;
+            font-size: 12.5px;
+        }
+
+        .advice-list li {
+            margin-bottom: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="css/modules.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Header trên cùng -->
+    <header class="header">
+        <div class="header-title-box">
+            <h1>💧 PHÂN TÍCH CHẤT LƯỢNG NƯỚC</h1>
+            <p>Kiểm tra độ an toàn của nguồn nước bằng nhập thủ công hoặc tải file CSV (QCVN 01-1:2018/BYT & ML)</p>
+        </div>
+        <div class="header-badge">Tiêu chuẩn QCVN 01-1:2018/BYT & WHO</div>
+    </header>
+
+    <!-- Thanh điều hướng chính -->
+    <nav class="top-nav" aria-label="Điều hướng phân hệ">
+        <button type="button" class="nav-tab active" data-tab="analysis" onclick="switchTab('analysis')">
+            💧 Phân tích
+        </button>
+        <button type="button" class="nav-tab" data-tab="batch" onclick="switchTab('batch')">
+            📂 Phân tích hàng loạt
+        </button>
+        <button type="button" class="nav-tab" data-tab="alerts" onclick="switchTab('alerts')">
+            🔔 Trung tâm cảnh báo
+            <span id="nav-alerts-badge" class="nav-badge hidden">0</span>
+        </button>
+    </nav>
+
+    <div id="tab-analysis" class="tab-panel active">
+    <!-- Bố cục 2 cột phân bố đều toàn màn hình -->
+    <div class="main-layout">
+        
+        <!-- CỘT 1: NHẬP THÔNG SỐ -->
+        <div class="card">
+            <div class="card-header">
+                <span>1. Nhập Các Chỉ Số Nước</span>
+                <span style="font-size: 12px; color: #64748b; font-weight: normal;">(Bấm "Phân tích" để cập nhật kết quả)</span>
+            </div>
+
+            <!-- Nút mẫu nhanh -->
+            <div style="font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px;">Chọn nhanh mẫu thử:</div>
+            <div class="presets-grid" style="margin-bottom: 6px;">
+                <button type="button" class="btn-preset" onclick="loadPreset('clean')">🟢 Nước máy đạt chuẩn</button>
+                <button type="button" class="btn-preset" onclick="loadPreset('well')">🟡 Nước giếng khoan</button>
+                <button type="button" class="btn-preset" onclick="loadPreset('polluted')">🔴 Nước ô nhiễm nặng</button>
+            </div>
+            <div class="preset-note">Ghi chú: Các nút mẫu thử và nút "Mặc định" chỉ điền số vào ô nhập, không tự chạy phân tích.</div>
+
+            <!-- Form 9 thông số (lưới 2 cột) -->
+            <form id="water-form" novalidate onsubmit="analyzeWater(event)">
+                <div id="validation-alert" class="validation-alert" role="alert"></div>
+
+                <div class="grid-inputs">
+                    <!-- pH -->
+                    <div class="input-group">
+                        <label for="ph">Độ pH</label>
+                        <input type="number" step="0.1" min="0" max="14" id="ph" required value="7.2">
+                        <span class="hint">Chuẩn an toàn: 6.5 - 8.5 (hợp lệ: 0 - 14)</span>
+                        <span class="field-error" id="error-ph"></span>
+                    </div>
+
+                    <!-- Độ đục -->
+                    <div class="input-group">
+                        <label for="turbidity">Độ đục (NTU)</label>
+                        <input type="number" step="0.1" min="0" id="turbidity" required value="1.5">
+                        <span class="hint">Chuẩn an toàn: &le; 2.0 NTU (không âm)</span>
+                        <span class="field-error" id="error-turbidity"></span>
+                    </div>
+
+                    <!-- TDS -->
+                    <div class="input-group">
+                        <label for="solids">Chất rắn TDS (ppm)</label>
+                        <input type="number" step="1" min="0" id="solids" required value="320">
+                        <span class="hint">Chuẩn an toàn: &le; 1000 ppm (không âm)</span>
+                        <span class="field-error" id="error-solids"></span>
+                    </div>
+
+                    <!-- Chloramines -->
+                    <div class="input-group">
+                        <label for="chloramines">Clo / Chloramines (ppm)</label>
+                        <input type="number" step="0.1" min="0" id="chloramines" required value="0.8">
+                        <span class="hint">Chuẩn an toàn: 0.2 - 2.0 ppm (không âm)</span>
+                        <span class="field-error" id="error-chloramines"></span>
+                    </div>
+
+                    <!-- Độ cứng -->
+                    <div class="input-group">
+                        <label for="hardness">Độ cứng (mg/L CaCO3)</label>
+                        <input type="number" step="1" min="0" id="hardness" required value="140">
+                        <span class="hint">Chuẩn an toàn: 100 - 300 mg/L (không âm)</span>
+                        <span class="field-error" id="error-hardness"></span>
+                    </div>
+
+                    <!-- Sulfate -->
+                    <div class="input-group">
+                        <label for="sulfate">Sulfate SO4 (mg/L)</label>
+                        <input type="number" step="1" min="0" id="sulfate" required value="160">
+                        <span class="hint">Chuẩn an toàn: &le; 250 mg/L (không âm)</span>
+                        <span class="field-error" id="error-sulfate"></span>
+                    </div>
+
+                    <!-- Độ dẫn điện -->
+                    <div class="input-group">
+                        <label for="conductivity">Độ dẫn điện (µS/cm)</label>
+                        <input type="number" step="1" min="0" id="conductivity" required value="380">
+                        <span class="hint">Chuẩn an toàn: &le; 800 µS/cm (không âm)</span>
+                        <span class="field-error" id="error-conductivity"></span>
+                    </div>
+
+                    <!-- TOC -->
+                    <div class="input-group">
+                        <label for="organic_carbon">Carbon hữu cơ TOC (ppm)</label>
+                        <input type="number" step="0.1" min="0" id="organic_carbon" required value="2.0">
+                        <span class="hint">Chuẩn an toàn: &le; 4.0 ppm (không âm)</span>
+                        <span class="field-error" id="error-organic_carbon"></span>
+                    </div>
+
+                    <!-- THMs -->
+                    <div class="input-group" style="grid-column: span 2;">
+                        <label for="trihalomethanes">Trihalomethanes THMs (µg/L)</label>
+                        <input type="number" step="0.1" min="0" id="trihalomethanes" required value="35">
+                        <span class="hint">Chuẩn an toàn: &le; 80 µg/L (không âm)</span>
+                        <span class="field-error" id="error-trihalomethanes"></span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" id="btn-analyze" class="btn-primary">🔍 PHÂN TÍCH CHẤT LƯỢNG NƯỚC</button>
+                    <button type="button" class="btn-secondary" onclick="resetForm()">↺ Mặc định</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- CỘT 2: KẾT QUẢ PHÂN TÍCH -->
+        <div class="card" id="result-area">
+            <div class="card-header">
+                <span>2. Kết Quả & Đánh Giá Chất Lượng</span>
+            </div>
+
+            <!-- Thông báo khi người dùng sửa số hoặc nạp mẫu mới nhưng chưa bấm phân tích -->
+            <div id="pending-notice" class="pending-notice"></div>
+
+            <!-- Khung kết luận -->
+            <div id="verdict-card" class="verdict-box verdict-idle">
+                <div id="verdict-title" class="verdict-title">Chưa thực hiện phân tích</div>
+                <div id="verdict-desc" class="verdict-desc">Nhập các chỉ số hoặc chọn mẫu thử, sau đó bấm nút "PHÂN TÍCH CHẤT LƯỢNG NƯỚC".</div>
+                <div id="score-display" class="score-display"></div>
+            </div>
+
+            <!-- Bảng đối chiếu -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chỉ số</th>
+                            <th>Giá trị đo</th>
+                            <th>Giới hạn QCVN</th>
+                            <th>Đánh giá</th>
+                        </tr>
+                    </thead>
+                    <tbody id="params-table-body">
+                        <tr>
+                            <td colspan="4" class="placeholder-row">Kết quả đối chiếu sẽ hiển thị sau khi bạn bấm nút phân tích.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Lời khuyên & biện pháp -->
+            <div class="advice-box">
+                <div class="advice-title">💡 Lời khuyên & Hướng dẫn xử lý:</div>
+                <ul id="advice-list" class="advice-list">
+                    <li>Chưa có khuyến nghị. Vui lòng bấm "PHÂN TÍCH CHẤT LƯỢNG NƯỚC" để xem đánh giá.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- KHU VỰC LỊCH SỬ PHÂN TÍCH (SQLite qua FastAPI) -->
+    <section class="card history-card" id="history-area">
+        <div class="card-header">
+            <span>
+                3. Lịch sử phân tích
+                <span id="history-count" class="history-count"></span>
+            </span>
+            <div class="history-actions">
+                <button type="button" class="btn-sm" onclick="loadHistory()">↻ Làm mới</button>
+                <button type="button" class="btn-danger-outline" onclick="clearAllHistory()">🗑 Xóa tất cả</button>
+            </div>
+        </div>
+        <div id="history-status-note" class="history-status-note">Đang tải lịch sử...</div>
+        <div class="table-responsive" style="margin-bottom: 0;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Thời gian</th>
+                        <th>Nguồn</th>
+                        <th>pH</th>
+                        <th>Độ đục (NTU)</th>
+                        <th>TDS (ppm)</th>
+                        <th>Trạng thái ML / QCVN</th>
+                        <th>Độ tin cậy</th>
+                        <th style="width: 90px; text-align: center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table-body">
+                    <tr>
+                        <td colspan="8" class="placeholder-row">Chưa có dữ liệu lịch sử.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    </div>
+
+    <!-- PHÂN HỆ BATCH: PHÂN TÍCH HÀNG LOẠT CSV -->
+    <div id="tab-batch" class="tab-panel"></div>
+
+    <!-- PHÂN HỆ ALERTS: TRUNG TÂM CẢNH BÁO -->
+    <div id="tab-alerts" class="tab-panel"></div>
+</div>
+
+<script>
+// Cấu hình kết nối FastAPI Backend (tự động fallback sang JS cục bộ nếu API offline/lỗi)
+window.API_CONFIG = window.API_CONFIG || {
+    BACKEND_URL: 'http://127.0.0.1:8000',
+    PREDICT_ENDPOINT: '/api/predict',
+    HISTORY_ENDPOINT: '/api/history',
+    HISTORY_LIMIT: 20,
+    TIMEOUT_MS: 3000
+};
+
+// Định nghĩa các chỉ số chuẩn theo QCVN 01-1:2018/BYT và giới hạn kiểm tra hợp lệ đầu vào
+const PARAMETERS = [
+    { id: 'ph', name: 'Độ pH', unit: '', minSafe: 6.5, maxSafe: 8.5, minValid: 0, maxValid: 14, weight: 0.15 },
+    { id: 'turbidity', name: 'Độ đục', unit: 'NTU', minSafe: 0, maxSafe: 2.0, minValid: 0, maxValid: null, weight: 0.15 },
+    { id: 'solids', name: 'Chất rắn hòa tan (TDS)', unit: 'ppm', minSafe: 0, maxSafe: 1000, minValid: 0, maxValid: null, weight: 0.12 },
+    { id: 'chloramines', name: 'Clo / Chloramines', unit: 'ppm', minSafe: 0.2, maxSafe: 2.0, minValid: 0, maxValid: null, weight: 0.12 },
+    { id: 'hardness', name: 'Độ cứng (CaCO3)', unit: 'mg/L', minSafe: 100, maxSafe: 300, minValid: 0, maxValid: null, weight: 0.10 },
+    { id: 'sulfate', name: 'Sulfate (SO4)', unit: 'mg/L', minSafe: 0, maxSafe: 250, minValid: 0, maxValid: null, weight: 0.10 },
+    { id: 'conductivity', name: 'Độ dẫn điện', unit: 'µS/cm', minSafe: 0, maxSafe: 800, minValid: 0, maxValid: null, weight: 0.08 },
+    { id: 'organic_carbon', name: 'Carbon hữu cơ (TOC)', unit: 'ppm', minSafe: 0, maxSafe: 4.0, minValid: 0, maxValid: null, weight: 0.09 },
+    { id: 'trihalomethanes', name: 'Trihalomethanes (THMs)', unit: 'µg/L', minSafe: 0, maxSafe: 80, minValid: 0, maxValid: null, weight: 0.09 }
+];
+
+const PRESET_LABELS = {
+    clean: 'Nước máy đạt chuẩn',
+    well: 'Nước giếng khoan',
+    polluted: 'Nước ô nhiễm nặng'
+};
+
+// Bộ kịch bản mẫu
+const PRESETS = {
+    clean: {
+        ph: 7.2,
+        turbidity: 1.2,
+        solids: 280,
+        chloramines: 0.8,
+        hardness: 130,
+        sulfate: 140,
+        conductivity: 320,
+        organic_carbon: 1.5,
+        trihalomethanes: 25
+    },
+    well: {
+        ph: 6.0,
+        turbidity: 4.8,
+        solids: 850,
+        chloramines: 0.05,
+        hardness: 360,
+        sulfate: 320,
+        conductivity: 750,
+        organic_carbon: 3.5,
+        trihalomethanes: 10
+    },
+    polluted: {
+        ph: 4.8,
+        turbidity: 15.0,
+        solids: 2400,
+        chloramines: 6.5,
+        hardness: 450,
+        sulfate: 520,
+        conductivity: 1350,
+        organic_carbon: 8.5,
+        trihalomethanes: 120
+    }
+};
+
+let hasAnalyzed = false;
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function clearValidationErrors() {
+    PARAMETERS.forEach(param => {
+        const input = document.getElementById(param.id);
+        const errEl = document.getElementById(`error-${param.id}`);
+        if (input) input.classList.remove('input-invalid');
+        if (errEl) errEl.textContent = '';
+    });
+    const alertBox = document.getElementById('validation-alert');
+    if (alertBox) {
+        alertBox.className = 'validation-alert';
+        alertBox.innerHTML = '';
+    }
+}
+
+function showPendingNotice(message) {
+    const notice = document.getElementById('pending-notice');
+    if (!notice) return;
+    notice.textContent = message;
+    notice.className = 'pending-notice show';
+}
+
+function hidePendingNotice() {
+    const notice = document.getElementById('pending-notice');
+    if (!notice) return;
+    notice.textContent = '';
+    notice.className = 'pending-notice';
+}
+
+function validateInputs() {
+    clearValidationErrors();
+    const values = {};
+    const errors = [];
+
+    PARAMETERS.forEach(param => {
+        const input = document.getElementById(param.id);
+        const errEl = document.getElementById(`error-${param.id}`);
+        const raw = input ? input.value.trim() : '';
+        const val = raw === '' ? NaN : Number(raw);
+        let message = '';
+
+        if (raw === '' || !Number.isFinite(val)) {
+            message = `${param.name} phải là một số hợp lệ (không được để trống hoặc NaN).`;
+        } else if (param.minValid !== null && val < param.minValid) {
+            message = param.maxValid !== null
+                ? `${param.name} phải nằm trong khoảng ${param.minValid} – ${param.maxValid} (đã nhập: ${val}).`
+                : `${param.name} không được là số âm (đã nhập: ${val}).`;
+        } else if (param.maxValid !== null && val > param.maxValid) {
+            message = `${param.name} phải nằm trong khoảng ${param.minValid} – ${param.maxValid} (đã nhập: ${val}).`;
+        }
+
+        if (message) {
+            errors.push({ id: param.id, message });
+            if (input) input.classList.add('input-invalid');
+            if (errEl) errEl.textContent = message;
+        } else {
+            values[param.id] = val;
+        }
+    });
+
+    if (errors.length > 0) {
+        const alertBox = document.getElementById('validation-alert');
+        if (alertBox) {
+            const listHtml = errors.map(e => `<li>${escapeHtml(e.message)}</li>`).join('');
+            alertBox.innerHTML = `<strong>⚠️ Dữ liệu đầu vào chưa hợp lệ (${errors.length} lỗi):</strong><ul>${listHtml}</ul>`;
+            alertBox.className = 'validation-alert show';
+        }
+        const firstInvalid = document.getElementById(errors[0].id);
+        if (firstInvalid) firstInvalid.focus();
+        return { valid: false, values: null, errors };
+    }
+
+    return { valid: true, values, errors: [] };
+}
+
+function loadPreset(type) {
+    const data = PRESETS[type];
+    if (!data) return;
+    for (const key in data) {
+        const input = document.getElementById(key);
+        if (input) input.value = data[key];
+    }
+    clearValidationErrors();
+    const label = PRESET_LABELS[type] || type;
+    showPendingNotice(`Đã điền mẫu "${label}". Kết quả chưa cập nhật — nhấn "PHÂN TÍCH CHẤT LƯỢNG NƯỚC" để đánh giá.`);
+}
+
+function resetForm() {
+    loadPreset('clean');
+    showPendingNotice('Đã khôi phục giá trị mặc định. Nhấn "PHÂN TÍCH CHẤT LƯỢNG NƯỚC" để đánh giá.');
+}
+
+async function callBackendAPI(values) {
+    const cfg = window.API_CONFIG || {};
+    const baseUrl = String(cfg.BACKEND_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+    const endpoint = String(cfg.PREDICT_ENDPOINT || '/api/predict');
+    const url = `${baseUrl}${endpoint.startsWith('/') ? endpoint : '/' + endpoint}`;
+    const timeoutMs = Number(cfg.TIMEOUT_MS) > 0 ? Number(cfg.TIMEOUT_MS) : 3000;
+
+    // Gửi đủ 9 chỉ số khớp với schema WaterSampleInput của FastAPI & water_potability.csv
+    const payload = {
+        ph: values.ph,
+        hardness: values.hardness,
+        solids: values.solids,
+        chloramines: values.chloramines,
+        sulfate: values.sulfate,
+        conductivity: values.conductivity,
+        organic_carbon: values.organic_carbon,
+        trihalomethanes: values.trihalomethanes,
+        turbidity: values.turbidity
+    };
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+        console.info('[WaterQuality] Đang gọi FastAPI:', url, payload);
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            const errText = await response.text().catch(() => '');
+            throw new Error(`HTTP ${response.status}${errText ? `: ${errText}` : ''}`);
+        }
+
+        const data = await response.json();
+        console.info('[WaterQuality] Phản hồi từ FastAPI:', data);
+        return { ok: true, url, data, error: null };
+    } catch (err) {
+        const reason = err && err.name === 'AbortError'
+            ? `Quá thời gian chờ (${timeoutMs}ms)`
+            : (err && err.message ? err.message : 'Không thể kết nối máy chủ');
+        console.warn('[WaterQuality] API offline/lỗi, fallback sang đánh giá JS cục bộ:', reason);
+        return { ok: false, url, data: null, error: reason };
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function getApiBaseUrl() {
+    const cfg = window.API_CONFIG || {};
+    return String(cfg.BACKEND_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+}
+
+function getHistoryUrl(suffix = '') {
+    const cfg = window.API_CONFIG || {};
+    const endpoint = String(cfg.HISTORY_ENDPOINT || '/api/history');
+    const clean = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+    return `${getApiBaseUrl()}${clean}${suffix}`;
+}
+
+function getHistoryBadgeClass(item) {
+    if (item.potability === 1 && (!item.warnings || item.warnings.length === 0)) {
+        return 'badge badge-pass';
+    }
+    if (item.potability === 1) {
+        return 'badge badge-warn';
+    }
+    return 'badge badge-fail';
+}
+
+function formatConfidence(conf) {
+    if (typeof conf !== 'number' || !Number.isFinite(conf)) return '—';
+    const pct = conf <= 1 ? conf * 100 : conf;
+    return `${Math.round(pct * 10) / 10}%`;
+}
+
+async function loadHistory() {
+    const cfg = window.API_CONFIG || {};
+    const limit = Number(cfg.HISTORY_LIMIT) > 0 ? Number(cfg.HISTORY_LIMIT) : 20;
+    const timeoutMs = Number(cfg.TIMEOUT_MS) > 0 ? Number(cfg.TIMEOUT_MS) : 3000;
+    const url = `${getHistoryUrl()}?limit=${encodeURIComponent(limit)}`;
+
+    const tbody = document.getElementById('history-table-body');
+    const statusNote = document.getElementById('history-status-note');
+    const countEl = document.getElementById('history-count');
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+        const response = await fetch(url, { method: 'GET', signal: controller.signal });
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        const items = await response.json();
+
+        if (countEl) {
+            countEl.textContent = Array.isArray(items) && items.length > 0 ? `(${items.length} bản ghi gần nhất)` : '';
+        }
+
+        if (!Array.isArray(items) || items.length === 0) {
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="7" class="placeholder-row">Chưa có lịch sử phân tích nào.</td></tr>';
+            }
+            if (statusNote) {
+                statusNote.className = 'history-status-note';
+                statusNote.textContent = 'Lịch sử sẽ tự động lưu sau mỗi lần bấm "PHÂN TÍCH CHẤT LƯỢNG NƯỚC".';
+            }
+            return;
+        }
+
+        if (statusNote) {
+            statusNote.className = 'history-status-note';
+            statusNote.textContent = '';
+        }
+
+        if (tbody) {
+            tbody.innerHTML = items.map(item => {
+                const isBatch = item.source === 'batch';
+                const sourceBadge = isBatch
+                    ? `<span class="badge badge-source-batch" title="${escapeHtml(item.batch_id || 'Batch')}">Batch</span>`
+                    : '<span class="badge badge-source-single">Đơn lẻ</span>';
+                return `
+                <tr>
+                    <td>${escapeHtml(item.created_at || '—')}</td>
+                    <td>${sourceBadge}</td>
+                    <td>${escapeHtml(item.ph)}</td>
+                    <td>${escapeHtml(item.turbidity)}</td>
+                    <td>${escapeHtml(item.solids)}</td>
+                    <td><span class="${getHistoryBadgeClass(item)}">${escapeHtml(item.status || '—')}</span></td>
+                    <td>${escapeHtml(formatConfidence(item.confidence))}</td>
+                    <td style="text-align: center;">
+                        <button type="button" class="btn-danger-outline" onclick="deleteHistoryItem(${Number(item.id)})">Xóa</button>
+                    </td>
+                </tr>
+            `;
+            }).join('');
+        }
+    } catch (err) {
+        const reason = err && err.name === 'AbortError'
+            ? `Quá thời gian chờ (${timeoutMs}ms)`
+            : (err && err.message ? err.message : 'Không thể kết nối máy chủ');
+        console.warn('[WaterQuality] Không tải được lịch sử:', reason);
+        if (countEl) countEl.textContent = '';
+        if (statusNote) {
+            statusNote.className = 'history-status-note error';
+            statusNote.textContent = `Không tải được lịch sử từ máy chủ (${reason}).`;
+        }
+        if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="8" class="placeholder-row">Không có kết nối tới cơ sở dữ liệu lịch sử.</td></tr>';
+        }
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function deleteHistoryItem(id) {
+    if (!Number.isFinite(Number(id))) return;
+    const url = getHistoryUrl(`/${encodeURIComponent(id)}`);
+    try {
+        const response = await fetch(url, { method: 'DELETE' });
+        if (!response.ok) {
+            const errText = await response.text().catch(() => '');
+            throw new Error(`HTTP ${response.status}${errText ? `: ${errText}` : ''}`);
+        }
+        console.info('[WaterQuality] Đã xóa bản ghi lịch sử #', id);
+        await loadHistory();
+    } catch (err) {
+        console.warn('[WaterQuality] Lỗi xóa bản ghi lịch sử:', err);
+        alert(`Không thể xóa bản ghi #${id}: ${err && err.message ? err.message : 'Lỗi kết nối'}`);
+    }
+}
+
+async function clearAllHistory() {
+    if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ lịch sử phân tích không?')) return;
+    const url = getHistoryUrl();
+    try {
+        const response = await fetch(url, { method: 'DELETE' });
+        if (!response.ok) {
+            const errText = await response.text().catch(() => '');
+            throw new Error(`HTTP ${response.status}${errText ? `: ${errText}` : ''}`);
+        }
+        console.info('[WaterQuality] Đã xóa toàn bộ lịch sử.');
+        await loadHistory();
+    } catch (err) {
+        console.warn('[WaterQuality] Lỗi xóa toàn bộ lịch sử:', err);
+        alert(`Không thể xóa lịch sử: ${err && err.message ? err.message : 'Lỗi kết nối'}`);
+    }
+}
+
+async function analyzeWater(e) {
+    if (e && e.preventDefault) e.preventDefault();
+
+    const validation = validateInputs();
+    if (!validation.valid) {
+        console.warn('[WaterQuality] Dữ liệu đầu vào không hợp lệ, đã dừng phân tích:', validation.errors);
+        if (window.alertsManager) {
+            window.alertsManager.notify({
+                level: 'warning',
+                category: 'validation',
+                title: `Dữ liệu nhập không hợp lệ (${validation.errors.length} lỗi)`,
+                message: validation.errors.map(err => err.message).join(' | ')
+            });
+        }
+        return;
+    }
+
+    const values = validation.values;
+    const analyzeBtn = document.getElementById('btn-analyze');
+    const originalBtnText = analyzeBtn ? analyzeBtn.innerHTML : '';
+
+    if (analyzeBtn) {
+        analyzeBtn.disabled = true;
+        analyzeBtn.innerHTML = '⏳ Đang phân tích...';
+    }
+
+    try {
+        let totalScore = 0;
+        let totalWeight = 0;
+        const violations = [];
+        let tableRows = '';
+
+        PARAMETERS.forEach(param => {
+            const val = values[param.id];
+
+            let isPass = true;
+            let note = '';
+
+            if (param.minSafe > 0 && val < param.minSafe) {
+                isPass = false;
+                note = 'Thấp hơn mức chuẩn';
+            } else if (val > param.maxSafe) {
+                isPass = false;
+                note = 'Vượt ngưỡng an toàn';
+            }
+
+            let score = 100;
+            if (!isPass) {
+                violations.push({ param, val, note });
+                score = 30;
+            }
+
+            totalScore += score * param.weight;
+            totalWeight += param.weight;
+
+            const safeText = param.minSafe > 0 ? `${param.minSafe} - ${param.maxSafe}` : `&le; ${param.maxSafe}`;
+            const badge = isPass
+                ? '<span class="badge badge-pass">✓ Đạt chuẩn</span>'
+                : `<span class="badge badge-fail">✕ ${note}</span>`;
+
+            tableRows += `
+                <tr>
+                    <td><strong>${param.name}</strong></td>
+                    <td>${val} ${param.unit}</td>
+                    <td>${safeText} ${param.unit}</td>
+                    <td>${badge}</td>
+                </tr>
+            `;
+        });
+
+        const wqi = Math.round(totalScore / totalWeight);
+        const isSafe = violations.length === 0;
+
+        // Gọi Backend FastAPI (nếu online); luôn fallback an toàn sang kết quả JS cục bộ
+        const apiResponse = await callBackendAPI(values);
+        if (apiResponse.ok) {
+            await loadHistory();
+            if (window.alertsManager) await window.alertsManager.loadAlerts();
+        } else if (window.alertsManager) {
+            window.alertsManager.notify({
+                level: 'warning',
+                category: 'analysis',
+                title: 'Không kết nối được backend FastAPI khi phân tích',
+                message: `Hệ thống đã fallback sang đánh giá QCVN cục bộ. Chi tiết: ${apiResponse.error || 'offline'}`
+            });
+        }
+
+        const verdictCard = document.getElementById('verdict-card');
+        const verdictTitle = document.getElementById('verdict-title');
+        const verdictDesc = document.getElementById('verdict-desc');
+        const scoreDisplay = document.getElementById('score-display');
+        const tableBody = document.getElementById('params-table-body');
+        const adviceList = document.getElementById('advice-list');
+
+        tableBody.innerHTML = tableRows;
+
+        if (isSafe) {
+            verdictCard.className = 'verdict-box verdict-safe';
+            verdictTitle.innerHTML = '✅ NƯỚC ĐẠT CHUẨN - AN TOÀN ĐỂ SỬ DỤNG';
+            verdictDesc.textContent = 'Mọi chỉ số đều đạt tiêu chuẩn nước sạch sinh hoạt QCVN 01-1:2018/BYT.';
+            scoreDisplay.textContent = `Điểm chất lượng (WQI): ${wqi}/100 - Rất Tốt`;
+        } else {
+            verdictCard.className = 'verdict-box verdict-danger';
+            verdictTitle.innerHTML = `⚠️ CẢNH BÁO: PHÁT HIỆN ${violations.length} CHỈ SỐ KHÔNG ĐẠT`;
+            verdictDesc.textContent = 'Nguồn nước chưa đạt chuẩn, không nên uống trực tiếp khi chưa xử lý.';
+            scoreDisplay.textContent = `Điểm chất lượng (WQI): ${wqi}/100 - Cần Xử Lý`;
+        }
+
+        let adviceHtml = '';
+        if (isSafe) {
+            adviceHtml += '<li>Nước có chất lượng tốt, an tâm sử dụng cho ăn uống và sinh hoạt.</li>';
+            adviceHtml += '<li>Nên kiểm tra định kỳ 6 tháng/lần để nguồn nước luôn duy trì độ sạch ổn định.</li>';
+        } else {
+            violations.forEach(v => {
+                if (v.param.id === 'ph') {
+                    if (v.val < 6.5) adviceHtml += '<li><strong>Độ pH thấp:</strong> Nước mang tính axit, dễ ăn mòn đường ống. Cần dùng hạt nâng pH hoặc bộ lọc trung hòa.</li>';
+                    else adviceHtml += '<li><strong>Độ pH cao:</strong> Nước có tính kiềm cao, vị đắng. Cần lọc qua cột điều chỉnh pH.</li>';
+                }
+                if (v.param.id === 'turbidity') {
+                    adviceHtml += '<li><strong>Độ đục cao:</strong> Nước nhiều cặn lơ lửng, bùn đất. Cần lắp lõi lọc thô PP 5 micron hoặc bể lọc cát.</li>';
+                }
+                if (v.param.id === 'solids') {
+                    adviceHtml += '<li><strong>TDS cao:</strong> Chứa nhiều chất rắn hòa tan. Nên dùng máy lọc nước công nghệ RO.</li>';
+                }
+                if (v.param.id === 'chloramines') {
+                    if (v.val < 0.2) adviceHtml += '<li><strong>Thiếu Clo dư:</strong> Nguy cơ tái nhiễm vi khuẩn. Cần đun sôi nước trước khi uống.</li>';
+                    else adviceHtml += '<li><strong>Clo dư cao:</strong> Gây mùi hắc nồng. Dùng lõi lọc than hoạt tính để khử clo.</li>';
+                }
+                if (v.param.id === 'hardness') {
+                    adviceHtml += '<li><strong>Độ cứng cao:</strong> Nước cứng đóng cặn ấm nước, hại thiết bị. Cần lắp lõi trao đổi ion làm mềm nước.</li>';
+                }
+                if (v.param.id === 'sulfate') {
+                    adviceHtml += '<li><strong>Sulfate cao:</strong> Gây vị chát đắng. Xử lý hiệu quả bằng màng RO hoặc trao đổi ion.</li>';
+                }
+                if (v.param.id === 'conductivity') {
+                    adviceHtml += '<li><strong>Độ dẫn điện cao:</strong> Hàm lượng ion hòa tan cao. Nên kiểm tra nguồn nước và xử lý qua màng lọc RO.</li>';
+                }
+                if (v.param.id === 'trihalomethanes' || v.param.id === 'organic_carbon') {
+                    adviceHtml += '<li><strong>Chất hữu cơ / THMs cao:</strong> Phụ phẩm độc hại cần loại bỏ. Dùng lõi than hoạt tính CTO/GAC để hấp phụ.</li>';
+                }
+            });
+            adviceHtml += '<li><strong>Khuyến cáo chung:</strong> Không uống trực tiếp nước này. Đun sôi hoặc lọc qua máy lọc RO trước khi dùng.</li>';
+        }
+        adviceList.innerHTML = adviceHtml;
+
+        hidePendingNotice();
+        hasAnalyzed = true;
+    } finally {
+        if (analyzeBtn) {
+            analyzeBtn.disabled = false;
+            analyzeBtn.innerHTML = originalBtnText;
+        }
+    }
+}
+
+function switchTab(tabName) {
+    const panels = document.querySelectorAll('.tab-panel');
+    panels.forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(`tab-${tabName}`);
+    if (target) target.classList.add('active');
+
+    const tabs = document.querySelectorAll('.nav-tab');
+    tabs.forEach(t => {
+        t.classList.toggle('active', t.getAttribute('data-tab') === tabName);
+    });
+
+    if (tabName === 'alerts' && window.alertsManager) {
+        window.alertsManager.loadAlerts();
+    }
+    if (tabName === 'analysis') {
+        loadHistory();
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    // Tắt tự động phân tích khi tải trang và khi sửa số.
+    // Chỉ xóa lỗi của ô đang sửa và nhắc người dùng bấm nút phân tích.
+    PARAMETERS.forEach(param => {
+        const input = document.getElementById(param.id);
+        if (!input) return;
+        input.addEventListener('input', () => {
+            input.classList.remove('input-invalid');
+            const errEl = document.getElementById(`error-${param.id}`);
+            if (errEl) errEl.textContent = '';
+            if (hasAnalyzed) {
+                showPendingNotice('Bạn đã thay đổi thông số — nhấn "PHÂN TÍCH CHẤT LƯỢNG NƯỚC" để cập nhật kết quả.');
+            }
+        });
+    });
+
+    // Khởi tạo phân hệ Batch & Alerts và tải lịch sử
+    if (window.alertsManager) window.alertsManager.init();
+    if (window.batchManager) window.batchManager.init();
+    loadHistory();
+});
+</script>
+<script src="js/modules/alertsManager.js"></script>
+<script src="js/modules/batchManager.js"></script>
+
+</body>
+</html>
